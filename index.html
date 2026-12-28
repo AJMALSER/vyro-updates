@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VYRO AI · Video Editor for Android</title>
+<meta name="description" content="VYRO AI - a fast, private video editor for Android. Trim, split, filters, captions, music and export, all on your phone.">
+<style>
+  :root{
+    --bg:#07070b; --card:rgba(255,255,255,.055); --line:rgba(183,148,255,.28);
+    --purple:#8b5cf6; --purple-hi:#b794ff; --cyan:#22d3ee; --text:#f4f4f8; --muted:#9a9ab0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--purple-hi);text-decoration:none}
+  .aurora{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+  .b1{width:520px;height:520px;background:#5b21b6;top:-140px;left:-120px}
+  .b2{width:420px;height:420px;background:#0e7490;bottom:-160px;right:-100px;animation-delay:-6s}
+  .b3{width:300px;height:300px;background:#7c3aed;top:40%;right:20%;animation-delay:-11s;opacity:.35}
+  @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(40px,-50px,0) scale(1.15)}}
+  .wrap{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:36px 20px 70px}
+  header{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  .mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#8b5cf6,#22d3ee);
+    display:grid;place-items:center;font-weight:900;font-size:19px;color:#0a0a12;box-shadow:0 8px 30px rgba(139,92,246,.45)}
+  .name{font-size:20px;font-weight:800;letter-spacing:.5px}
+  .tag{font-size:11px;color:var(--muted);letter-spacing:3px}
+  h1{font-size:clamp(34px,7vw,58px);line-height:1.03;margin:6px 0 14px;font-weight:850;letter-spacing:-1.5px}
+  h1 span{background:linear-gradient(100deg,#ffffff,#b794ff 45%,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:17px;line-height:1.6;max-width:620px;margin:0 0 28px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;
+    backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .dl{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:16px;
+    background:linear-gradient(100deg,#8b5cf6,#6d28d9 60%,#0891b2);color:#fff;font-weight:700;font-size:16px;
+    box-shadow:0 14px 40px rgba(109,40,217,.5);transition:transform .18s ease, box-shadow .18s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 20px 50px rgba(109,40,217,.6)}
+  .meta{font-size:13px;color:var(--muted);line-height:1.7}
+  .meta b{color:var(--text);font-weight:600}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+    font-size:11px;color:var(--purple-hi);letter-spacing:1px;margin-bottom:14px}
+  h2{font-size:13px;letter-spacing:2.4px;color:var(--muted);margin:44px 0 14px;font-weight:700}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+  .feat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:16px}
+  .feat h3{margin:0 0 6px;font-size:14px;font-weight:700}
+  .feat p{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+  ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9}
+  ol b{color:var(--text)}
+  .note{margin-top:16px;font-size:12.5px;color:#8a8a9a;line-height:1.7}
+  footer{margin-top:50px;font-size:12px;color:#6f6f85;line-height:1.8;border-top:1px solid rgba(255,255,255,.07);padding-top:18px}
+  .fade{animation:fade .7s ease both}
+  .fade:nth-child(2){animation-delay:.08s}
+  .fade:nth-child(3){animation-delay:.16s}
+  @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="wrap">
+  <header class="fade">
+    <div class="mark">V</div>
+    <div><div class="name">VYRO AI</div><div class="tag">VIDEO STUDIO</div></div>
+  </header>
+
+  <main>
+    <span class="pill">ANDROID · VERSION 0.4.0</span>
+    <h1>A video editor that <span>stays on your phone</span></h1>
+    <p class="lead">Trim, split, add filters, burn in captions, drop a music track, change speed and export in one place.
+      No account, no ads, no upload. Your footage never leaves the device.</p>
+
+    <div class="card fade">
+      <div class="dl">
+        <div>
+          <a class="btn" href="vyro.apk" download>⬇ Download VYRO AI 0.4.0</a>
+          <div class="meta" style="margin-top:12px">
+            <b>14 MB</b> · Android 8.0+ · signed APK<br>
+            File: <b>vyro.apk</b>
+          </div>
+        </div>
+        <div class="meta" style="max-width:300px">
+          Installing: tap the download, then open the file. Android asks you to allow installs from this browser once.
+          If you already have VYRO, it updates in place and keeps your projects.
+        </div>
+      </div>
+    </div>
+
+    <h2>WHAT IS IN THIS BUILD</h2>
+    <div class="grid">
+      <div class="feat fade"><h3>Playhead editing</h3><p>Scrub the timeline and split the clip exactly at the playhead. Trim either end, reorder, delete.</p></div>
+      <div class="feat fade"><h3>10 real filters</h3><p>Cinematic, warm, cool, mono, vivid, fade, noir, sunset, mint. Preview and export use the same colour pipeline.</p></div>
+      <div class="feat fade"><h3>Timed captions</h3><p>Captions are burned in at the times you set, and can start and stop in the middle of a clip. Size and position per line.</p></div>
+      <div class="feat fade"><h3>Music with fade</h3><p>Add a track, set its volume, and it fades in and out instead of starting with a click.</p></div>
+      <div class="feat fade"><h3>Speed and volume</h3><p>Per clip, from 0.25x to 4x, with pitch kept natural, and per-clip volume.</p></div>
+      <div class="feat fade"><h3>AI that runs here</h3><p>Scene detection, auto colour, beat cuts and shot matching run on the phone. A cloud assistant is optional and only after you approve the exact text that leaves.</p></div>
+    </div>
+
+    <h2>INSTALL</h2>
+    <ol>
+      <li>Tap <b>Download VYRO AI 0.4.0</b> above.</li>
+      <li>Open the downloaded file, allow install from this browser when Android asks.</li>
+      <li>Open VYRO, create a project, import a video and start editing.</li>
+    </ol>
+    <p class="note">Exports go to <b>Movies/VYRO</b> in your gallery. Everything is encoded on the phone.</p>
+
+    <footer>
+      VYRO AI 0.4.0 · built for Android 8.0 and newer · signed release build.<br>
+      Privacy: no account, no analytics, no ads. Videos stay in the app's private storage. The only network calls are
+      the update check when you tap it and a cloud AI request you approve, which sends text only.
+    </footer>
+  </main>
+</div>
+</body>
+</html>
